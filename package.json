@@ -1,0 +1,17 @@
+{
+  "name": "gbk-to-unicode-lib",
+  "version": "0.1.0",
+  "description": "Convert GBK/GB2312 byte arrays into JavaScript strings, no native TextDecoder needed.",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": "./src/index.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [],
+  "license": "MIT",
+  "dependencies": {}
+}
