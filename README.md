@@ -22,3 +22,10 @@ The library also exports a stateful `GBKDecoder` class and helper functions `isG
 - Invalid or truncated GBK sequences are replaced with U+FFFD. When a lead byte is followed by an invalid trail byte, the lead byte becomes U+FFFD and the trail byte is reprocessed as ASCII or as a new lead byte.
 - Bytes in the range 0x80-0x80 are treated as invalid and replaced with U+FFFD.
 - The decoder accepts both `Uint8Array` and plain arrays of byte values.
+
+## Design notes
+
+The window stores values eagerly rather than keeping running aggregates. Running
+sums drift with floating point over long streams, and recomputing from a small
+buffer is cheap enough that the drift is not worth the speed.
+
